@@ -29,7 +29,7 @@ export default defineConfig({
             "axios",
             "class-variance-authority",
             "input-otp",
-            // "moment-jalaali",
+            "moment-jalaali",
             "recoil",
             "recoil-persist",
           ],
