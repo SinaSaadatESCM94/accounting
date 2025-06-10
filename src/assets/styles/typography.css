@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  /* Font Sizes */
+  --text-2xs: 7.89px;
+  --text-xs: 8.88px;
+  --text-sm: 9.99px;
+  --text-md: 11.24px;
+  --text-lg: 12.64px;
+  --text-xl: 14.22px;
+  --text-2xl: 16px;
+  --text-3xl: 18px;
+  --text-h1: 20.25px;
+  --text-h2: 22.78px;
+  --text-h3: 25.63px;
+  --text-h4: 28.83px;
+  --text-h5: 32.44px;
+  --text-h6: 36.49px;
+  --text-huge: 41.05px;
+
+  /* Line Heights */
+  --leading-16: 16px;
+  --leading-20: 20px;
+  --leading-28: 28px;
+  --leading-32: 32px;
+  --leading-40: 40px;
+  --leading-48: 48px;
+  --leading-56: 56px;
+  --leading-64: 64px;
+  --leading-72: 72px;
+
+  /* Font Weights */
+  --font-900: 900;
+  --font-800: 800;
+  --font-700: 700;
+  --font-600: 600;
+  --font-500: 500;
+  --font-400: 400;
+  --font-300: 300;
+  --font-200: 200;
+  --font-100: 100;
+}
