@@ -20,7 +20,21 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    /* alias imoprt*/
+    "baseUrl": "./",
+    "paths": {
+      "@components": ["src/components/index"],
+      "@utils/*": ["src/utils/*"],
+      "@lang": ["src/assets/language/index"],
+      "@pages/*": ["src/pages/*"],
+      "@router": ["src/router/index"],
+      "@assets/*": ["src/assets/*"],
+      "@services": ["src/services/http/index"],
+      "@store": ["src/store/index"],
+      "@context": ["src/context/index"]
+    }
   },
   "include": ["src"]
 }
