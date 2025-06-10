@@ -1,10 +1,13 @@
+import { AlertProvider } from "@context";
 import "./App.scss";
 
 function App() {
   return (
-    <div className="w-full h-screen flex items-center justify-center">
-      Authentication app
-    </div>
+    <AlertProvider>
+      <div className="w-full h-screen flex items-center justify-center">
+        Authentication app
+      </div>
+    </AlertProvider>
   );
 }
 

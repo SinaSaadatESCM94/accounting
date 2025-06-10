@@ -1,4 +1,4 @@
-import type { LabelProps } from "./label.interface";
+import { LabelProps } from "./label.interface";
 
 export const Label = ({ htmlFor, label }: LabelProps) => {
   return (

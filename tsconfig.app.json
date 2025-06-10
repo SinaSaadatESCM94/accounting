@@ -10,7 +10,7 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": false,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
@@ -33,7 +33,8 @@
       "@assets/*": ["src/assets/*"],
       "@services": ["src/services/http/index"],
       "@store": ["src/store/index"],
-      "@context": ["src/context/index"]
+      "@context": ["src/context/index"],
+      "@hooks": ["src/hooks/index"]
     }
   },
   "include": ["src"]

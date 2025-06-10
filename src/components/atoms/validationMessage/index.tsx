@@ -1,4 +1,4 @@
-import type { ValidationMessageProps } from "./validationMessage.interface";
+import { ValidationMessageProps } from "./validationMessage.interface";
 
 export const ValidationMessage = ({ errorMessage }: ValidationMessageProps) => {
   return (
