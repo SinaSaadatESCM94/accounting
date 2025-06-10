@@ -16,6 +16,7 @@ export default defineConfig({
       "@services": "/src/services/http/index",
       "@store": "/src/store/index",
       "@context": "/src/context/index",
+      "@hooks": "/src/hooks/index",
     },
   },
 });
