@@ -5,7 +5,7 @@ function App() {
   return (
     <AlertProvider>
       <div className="w-full h-screen flex items-center justify-center">
-        Authentication app
+        احراز هویت
       </div>
     </AlertProvider>
   );
