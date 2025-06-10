@@ -19,4 +19,23 @@ export default defineConfig({
       "@hooks": "/src/hooks/index",
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom", "react-router-dom"],
+          radix: ["@radix-ui/react-slot"],
+          utils: [
+            "axios",
+            "class-variance-authority",
+            "input-otp",
+            // "moment-jalaali",
+            "recoil",
+            "recoil-persist",
+          ],
+          tailwind: ["tailwind-merge", "clsx"],
+        },
+      },
+    },
+  },
 });
