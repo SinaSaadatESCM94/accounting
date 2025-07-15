@@ -1,12 +1,11 @@
 import { AlertProvider } from "@context";
+import { Layout } from "@router";
 import "./App.scss";
 
 function App() {
   return (
     <AlertProvider>
-      <div className="w-full h-screen flex items-center justify-center">
-        احراز هویت
-      </div>
+      <Layout />
     </AlertProvider>
   );
 }
