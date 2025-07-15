@@ -13,7 +13,7 @@ export default defineConfig({
       "@pages": "/src/pages",
       "@router": "/src/router/index",
       "@assets": "/src/assets",
-      "@services": "/src/services/http/index",
+      "@services": "/src/services/index",
       "@store": "/src/store/index",
       "@context": "/src/context/index",
       "@hooks": "/src/hooks/index",
