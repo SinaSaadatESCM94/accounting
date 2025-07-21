@@ -25,3 +25,7 @@ dist-ssr
 
 # Ignore env
 .env
+
+# Ignore mock data
+src/assets/mock/*.json
+src/assets/mock
