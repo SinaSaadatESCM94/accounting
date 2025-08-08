@@ -1,11 +1,14 @@
-import { fetchDataByPage } from "./table.helper";
+import { Table } from "@components";
+import { fetchDataByPage, TABLE_HEADER } from "./table.helper";
 
 const AccountingTable = () => {
   const test = fetchDataByPage({ page: 1, size: 10 });
-  console.log(test);
   return (
-    <div className="w-full h-screen flex flex-col items-center justify-center">
-      accounting table
+    <div className="w-full h-screen flex flex-col items-center justify-center p-6">
+      <Table header={TABLE_HEADER} body={test}>
+        <Table.Header />
+        <Table.Body />
+      </Table>
     </div>
   );
 };
