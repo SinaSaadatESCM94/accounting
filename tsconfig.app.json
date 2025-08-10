@@ -34,7 +34,8 @@
       "@services": ["src/services/index"],
       "@store": ["src/store/index"],
       "@context": ["src/context/index"],
-      "@hooks": ["src/hooks/index"]
+      "@hooks": ["src/hooks/index"],
+      "@types": ["src/types"]
     }
   },
   "include": ["src"]

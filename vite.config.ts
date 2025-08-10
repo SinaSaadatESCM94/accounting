@@ -17,6 +17,7 @@ export default defineConfig({
       "@store": "/src/store/index",
       "@context": "/src/context/index",
       "@hooks": "/src/hooks/index",
+      "@types": "/src/types",
     },
   },
   build: {
