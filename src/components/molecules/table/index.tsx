@@ -3,27 +3,30 @@ import {
   TableAtom,
   TableHeader,
   TableBody,
-  TableFooter,
   TableHead,
   TableRow,
   TableCell,
-  TableCaption,
 } from "@components";
-import { ITableContext, ITableProps } from "./table.interface";
-import { twClassNames } from "@utils/utility";
+import { ITableContext, TableProps, TableHeaderItem } from "./table.interface";
+import { colors, Conditional, twClassNames } from "@utils/utility";
+import { FilterIcon } from "@assets/svgs";
 
-const TableContext = createContext<ITableContext<readonly string[]>>({
+const TableContext = createContext<ITableContext<readonly TableHeaderItem[]>>({
   header: [],
   body: [],
+  pageNumber: 1,
+  perPage: 10,
 });
 
-const Table = <T extends readonly string[]>({
+const Table = <T extends readonly TableHeaderItem[]>({
   children,
   header,
   body,
-}: ITableProps<T>) => {
+  pageNumber,
+  perPage,
+}: TableProps<T>) => {
   return (
-    <TableContext.Provider value={{ header, body }}>
+    <TableContext.Provider value={{ header, body, pageNumber, perPage }}>
       <TableAtom>{children}</TableAtom>
     </TableContext.Provider>
   );
@@ -34,12 +37,26 @@ const Header = () => {
   return (
     <TableHeader>
       <TableRow>
-        {header.map((item) => (
+        <TableHead className="select-none" />
+        {header.map(({ className, id, label, hasFilter, onClick }) => (
           <TableHead
-            key={`table-head-${item}`}
-            className="text-md !font-bold text-primary"
+            key={`table-head-${id}`}
+            className={twClassNames(
+              "text-md !font-bold text-primary select-none",
+              className,
+              hasFilter && "cursor-pointer"
+            )}
+            onClick={() => {
+              if (!hasFilter || !onClick) return;
+              onClick(id);
+            }}
           >
-            {item}
+            <div className="w-full flex items-center gap-4">
+              <>{label}</>
+              <Conditional render={!!hasFilter}>
+                <FilterIcon color={colors.primary} />
+              </Conditional>
+            </div>
           </TableHead>
         ))}
       </TableRow>
@@ -48,17 +65,22 @@ const Header = () => {
 };
 
 const Body = () => {
-  const { body } = useContext(TableContext);
+  const { body, pageNumber, perPage } = useContext(TableContext);
   return (
     <TableBody>
       {body.map((item, index) => (
         <TableRow
           key={`table-row-${index}`}
           className={twClassNames(
-            "border-0",
+            "border-0 hover:bg-primary-1",
             index % 2 === 0 ? "bg-white" : "bg-neutral-30"
           )}
         >
+          <TableCell className="select-none">
+            <span className="pr-4">
+              {(pageNumber - 1) * perPage + index + 1}
+            </span>
+          </TableCell>
           {Object.values(item).map((value, idx) => (
             <TableCell key={`table-cell-${index}-${idx}`}>{value}</TableCell>
           ))}

@@ -2,16 +2,27 @@ import { ReactNode } from "react";
 
 export type TableHeader = string[];
 
-export type TableItem<Header extends readonly string[]> = {
-  [K in Header[number]]: string | number | ReactNode;
+export type TableHeaderItem = {
+  id: string;
+  label: string;
+  className: string;
+  hasFilter: boolean;
+  onClick?: (id: string) => void;
+};
+export type HeaderIds<T extends readonly TableHeaderItem[]> = T[number]["id"];
+
+export type TableItem<T extends readonly TableHeaderItem[]> = {
+  [K in HeaderIds<T>]: string | number | ReactNode;
 };
 
-export interface ITableContext<Header extends readonly string[]> {
-  header: Header;
-  body: TableItem<Header>[];
+export interface ITableContext<T extends readonly TableHeaderItem[]> {
+  header: T;
+  body: TableItem<T>[];
+  pageNumber: number;
+  perPage: number;
 }
 
-export interface ITableProps<T extends readonly string[]>
+export interface TableProps<T extends readonly TableHeaderItem[]>
   extends Required<ITableContext<T>> {
   children: ReactNode;
 }
