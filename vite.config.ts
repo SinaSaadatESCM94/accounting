@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: {
       "@components": "/src/components/index",
       "@utils": "/src/utils",
@@ -24,15 +25,19 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          react: ["react", "react-dom", "react-router-dom"],
+          react: [
+            "react",
+            "react-dom",
+            "react-router-dom",
+            "recoil",
+            "recoil-persist",
+          ],
           radix: ["@radix-ui/react-slot"],
           utils: [
             "axios",
             "class-variance-authority",
             "input-otp",
             "moment-jalaali",
-            "recoil",
-            "recoil-persist",
           ],
           tailwind: ["tailwind-merge", "clsx"],
         },
