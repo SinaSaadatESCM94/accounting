@@ -3,6 +3,7 @@ import { CoordinateDto } from "@types";
 export interface MatricesDto {
   H_MATRIX: boolean[][];
   V_MATRIX: boolean[][];
+  S_MATRIX: string[][];
 }
 
 export interface CreateSquerDto extends CoordinateDto, MatricesDto {}
@@ -20,5 +21,7 @@ export const DEFAULT_RES: SquareResDto = {
 };
 
 export interface OnLineClickResDto {
-  isPlayerChanged: boolean;
+  success: boolean;
+  squaresCompleted: number;
+  extraTurn: boolean;
 }
