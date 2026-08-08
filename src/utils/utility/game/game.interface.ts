@@ -1,8 +1,8 @@
 import { CoordinateDto } from "@types";
 
 export interface MatricesDto {
-  H_MATRIX: boolean[][];
-  V_MATRIX: boolean[][];
+  H_MATRIX: string[][];
+  V_MATRIX: string[][];
   S_MATRIX: string[][];
 }
 

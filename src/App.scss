@@ -16,3 +16,15 @@
 .text-saadat {
   color: #e5af0d;
 }
+
+@keyframes line-draw {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}

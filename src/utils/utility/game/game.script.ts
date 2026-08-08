@@ -1,4 +1,9 @@
-import { LineCharactersiticDto, LineAxisList, PlayersList } from "@types";
+import {
+  LineCharactersiticDto,
+  LineAxisList,
+  PlayersList,
+  CoordinateDto,
+} from "@types";
 import { totalCols, totalRows } from "./game.const";
 import {
   MatricesDto,
@@ -9,8 +14,8 @@ import {
 } from "./game.interface";
 
 interface GameState {
-  horLinesMatrix: boolean[][];
-  verLinesMatrix: boolean[][];
+  horLinesMatrix: string[][];
+  verLinesMatrix: string[][];
   scoreMatrix: string[][];
   currentPlayer: PlayersList;
   movahedScore: number;
@@ -18,8 +23,8 @@ interface GameState {
 }
 
 interface GameSetters {
-  setHorLinesMatrix: (matrix: boolean[][]) => void;
-  setVerLinesMatrix: (matrix: boolean[][]) => void;
+  setHorLinesMatrix: (matrix: string[][]) => void;
+  setVerLinesMatrix: (matrix: string[][]) => void;
   setScoreMatrix: (matrix: string[][]) => void;
   setCurrentPlayer: (player: PlayersList) => void;
   setMovahedScore: (score: number) => void;
@@ -35,7 +40,7 @@ export const onLineClick = (
   gameState: GameState,
   gameSetters: GameSetters,
 ): OnLineClickResDto => {
-  const { selected, Axis, col, row, playerTurn } = props;
+  const { Axis, col, row, playerTurn } = props;
   const { horLinesMatrix, verLinesMatrix, scoreMatrix } = gameState;
 
   // Check if line is already drawn
@@ -50,9 +55,10 @@ export const onLineClick = (
 
   // Update matrices
   const matrices = handleUpdateMatrices(
-    { Axis, col, row, selected },
+    { Axis, col, row },
     horLinesMatrix,
     verLinesMatrix,
+    playerTurn,
   );
 
   gameSetters.setHorLinesMatrix(matrices.H_MATRIX);
@@ -119,20 +125,21 @@ export const onLineClick = (
 };
 
 const handleUpdateMatrices = (
-  { Axis, col, row, selected }: LineCharactersiticDto & { Axis: LineAxisList },
-  horLinesMatrix: boolean[][],
-  verLinesMatrix: boolean[][],
+  { Axis, col, row }: CoordinateDto & { Axis: LineAxisList },
+  horLinesMatrix: string[][],
+  verLinesMatrix: string[][],
+  playerTurn: PlayersList,
 ): MatricesDto => {
   const H_MATRIX = horLinesMatrix.map((r) => [...r]);
   const V_MATRIX = verLinesMatrix.map((r) => [...r]);
 
   switch (Axis) {
     case "H":
-      H_MATRIX[row][col] = selected;
+      H_MATRIX[row][col] = playerTurn;
       break;
 
     case "V":
-      V_MATRIX[row][col] = selected;
+      V_MATRIX[row][col] = playerTurn;
       break;
 
     default:

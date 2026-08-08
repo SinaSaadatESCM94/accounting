@@ -2,6 +2,6 @@ import { PlayersList } from "@types";
 
 export interface LineProps {
   pickedBy: PlayersList;
-  rotation: "rotate-90" | "";
+  axis: "H" | "V";
   onClick: (selected: true) => void;
 }

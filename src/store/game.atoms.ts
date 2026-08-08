@@ -1,6 +1,11 @@
 import { atom } from "recoil";
 import { recoilPersist } from "recoil-persist";
 import { PlayersList } from "@types";
+import {
+  HOR_LINES_MATRIX,
+  VER_LINES_MATRIX,
+  SCORE_MATRIX,
+} from "@utils/utility";
 
 const { persistAtom } = recoilPersist();
 
@@ -22,22 +27,21 @@ export const saadatScoreAtom = atom<number>({
   effects_UNSTABLE: [persistAtom],
 });
 
-// Change these to store player names instead of booleans
-export const horLinesMatrixAtom = atom<boolean[][]>({
+export const horLinesMatrixAtom = atom<string[][]>({
   key: "horLinesMatrix",
-  default: [],
+  default: HOR_LINES_MATRIX.map((row) => [...row]),
   effects_UNSTABLE: [persistAtom],
 });
 
-export const verLinesMatrixAtom = atom<boolean[][]>({
+export const verLinesMatrixAtom = atom<string[][]>({
   key: "verLinesMatrix",
-  default: [],
+  default: VER_LINES_MATRIX.map((row) => [...row]),
   effects_UNSTABLE: [persistAtom],
 });
 
 export const scoreMatrixAtom = atom<string[][]>({
   key: "scoreMatrix",
-  default: [],
+  default: SCORE_MATRIX.map((row) => [...row]),
   effects_UNSTABLE: [persistAtom],
 });
 

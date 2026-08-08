@@ -27,20 +27,48 @@ interface BoardGameProps {
 // dimensions
 const HOR_ELE = +import.meta.env.VITE_HOR_ELE;
 const VER_ELE = +import.meta.env.VITE_VER_ELE;
+
 // geometry
-const HOR_LINES_ARRAY = Array.from({ length: HOR_ELE }, (_, i) => i);
-const VER_LINES_ARRAY = Array.from({ length: HOR_ELE + 1 }, (_, i) => i);
-const LINES_ROWS = Array.from({ length: VER_ELE }, (_, i) => i);
-const DOTS_COLS_ARRAY = Array.from(
-  { length: HOR_ELE + 1 },
-  (_, i) => `dot-${i}`,
-);
-const DOTS_ROWS = Array.from({ length: VER_ELE + 1 }, (_, i) => `rows${i}`);
-const SQUARE_ROWS = Array.from({ length: VER_ELE }, (_, i) => i);
-const SQUARE_COLS = Array.from({ length: HOR_ELE }, (_, i) => i);
+// The board is one CSS grid so dots, lines and squares share the exact same
+// coordinate system instead of three independently-positioned layers that
+// can drift out of alignment.
+const DOT_TRACK = "18px";
+const LINE_TRACK = "84px";
+
+const buildTemplate = (count: number) =>
+  Array.from({ length: 2 * count + 1 }, (_, i) =>
+    i % 2 === 0 ? DOT_TRACK : LINE_TRACK,
+  ).join(" ");
+
+const GRID_TEMPLATE_COLUMNS = buildTemplate(HOR_ELE);
+const GRID_TEMPLATE_ROWS = buildTemplate(VER_ELE);
+
+type GridCell =
+  | { type: "dot" }
+  | { type: "hLine"; row: number; col: number }
+  | { type: "vLine"; row: number; col: number }
+  | { type: "square"; row: number; col: number };
+
+// r/c walk the grid's dot+line tracks: even indices are dot tracks, odd
+// indices are line tracks. (even, even) -> dot, (even, odd) -> horizontal
+// line, (odd, even) -> vertical line, (odd, odd) -> square.
+const GRID_CELLS: GridCell[] = [];
+for (let r = 0; r <= 2 * VER_ELE; r++) {
+  for (let c = 0; c <= 2 * HOR_ELE; c++) {
+    if (r % 2 === 0 && c % 2 === 0) {
+      GRID_CELLS.push({ type: "dot" });
+    } else if (r % 2 === 0) {
+      GRID_CELLS.push({ type: "hLine", row: r / 2, col: (c - 1) / 2 });
+    } else if (c % 2 === 0) {
+      GRID_CELLS.push({ type: "vLine", row: (r - 1) / 2, col: c / 2 });
+    } else {
+      GRID_CELLS.push({ type: "square", row: (r - 1) / 2, col: (c - 1) / 2 });
+    }
+  }
+}
 //#endregion
 
-const BoardGame = ({ player, setPlayer }: BoardGameProps) => {
+const BoardGame = ({ setPlayer }: BoardGameProps) => {
   const [currentPlayer, setCurrentPlayer] = useRecoilState(currentPlayerAtom);
   const [movahedScore, setMovahedScore] = useRecoilState(movahedScoreAtom);
   const [saadatScore, setSaadatScore] = useRecoilState(saadatScoreAtom);
@@ -133,102 +161,73 @@ const BoardGame = ({ player, setPlayer }: BoardGameProps) => {
         </div>
       </div>
 
-      {/* Game Board */}
-      <div className="flex flex-col items-center justify-center gap-2 z-10">
-        {LINES_ROWS.map((rowId) => (
-          <div key={`row-${rowId}`}>
-            <ul className="flex items-center justify-center">
-              {HOR_LINES_ARRAY.map((colId) => (
-                <li
-                  key={`board-game-grid-row-${rowId}-col-hor-${colId}`}
-                  className="flex"
-                >
-                  <Line
-                    pickedBy={currentPlayer}
-                    rotation=""
-                    isDrawn={horLinesMatrix[rowId][colId]}
-                    onClick={(selected) =>
-                      onLineSelect({
-                        selected,
-                        col: colId,
-                        row: rowId,
-                        Axis: "H",
-                      })
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-            <ul className="flex items-center justify-center">
-              {VER_LINES_ARRAY.map((colId) => (
-                <li
-                  key={`board-game-grid-row-${rowId}-col-ver-${colId}`}
-                  className="flex"
-                >
-                  <Line
-                    pickedBy={currentPlayer}
-                    rotation="rotate-90"
-                    isDrawn={verLinesMatrix[rowId][colId]}
-                    onClick={(selected) =>
-                      onLineSelect({
-                        col: colId,
-                        row: rowId,
-                        selected,
-                        Axis: "V",
-                      })
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <ul className="flex items-center justify-center">
-          {HOR_LINES_ARRAY.map((colId) => (
-            <li key={`board-game-grid-row-last-col-${colId}`} className="flex">
-              <Line
-                pickedBy={currentPlayer}
-                rotation=""
-                isDrawn={horLinesMatrix[VER_ELE][colId]}
-                onClick={(selected) =>
-                  onLineSelect({
-                    col: colId,
-                    row: VER_ELE,
-                    selected,
-                    Axis: "H",
-                  })
-                }
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Game Board: dots, lines and squares share one grid so their
+          intersections always line up exactly. */}
+      <div
+        className="grid z-10"
+        style={{
+          gridTemplateColumns: GRID_TEMPLATE_COLUMNS,
+          gridTemplateRows: GRID_TEMPLATE_ROWS,
+        }}
+      >
+        {GRID_CELLS.map((cell, index) => {
+          switch (cell.type) {
+            case "dot":
+              return <Dot key={`dot-${index}`} />;
 
-      {/* Dots Grid */}
-      <div className="flex flex-col gap-21 absolute">
-        {DOTS_ROWS.map((rowId) => (
-          <div key={rowId} className="flex gap-21">
-            {DOTS_COLS_ARRAY.map((colId) => (
-              <Dot key={`dots-grid-row-${rowId}-${colId}`} />
-            ))}
-          </div>
-        ))}
-      </div>
+            case "hLine":
+              return (
+                <Line
+                  key={`hline-${cell.row}-${cell.col}`}
+                  axis="H"
+                  pickedBy={
+                    (horLinesMatrix[cell.row][cell.col] as PlayersList) ||
+                    currentPlayer
+                  }
+                  isDrawn={!!horLinesMatrix[cell.row][cell.col]}
+                  onClick={(selected) =>
+                    onLineSelect({
+                      selected,
+                      col: cell.col,
+                      row: cell.row,
+                      Axis: "H",
+                    })
+                  }
+                />
+              );
 
-      {/* Score Squares */}
-      <div className="flex flex-col absolute">
-        {SQUARE_ROWS.map((rowId) => (
-          <div key={`square-row-${rowId}`} className="flex">
-            {SQUARE_COLS.map((colId) => (
-              <Score
-                key={`score-square-row-${rowId}-col-${colId}`}
-                col={colId}
-                row={rowId}
-                wonBy={currentPlayer}
-              />
-            ))}
-          </div>
-        ))}
+            case "vLine":
+              return (
+                <Line
+                  key={`vline-${cell.row}-${cell.col}`}
+                  axis="V"
+                  pickedBy={
+                    (verLinesMatrix[cell.row][cell.col] as PlayersList) ||
+                    currentPlayer
+                  }
+                  isDrawn={!!verLinesMatrix[cell.row][cell.col]}
+                  onClick={(selected) =>
+                    onLineSelect({
+                      selected,
+                      col: cell.col,
+                      row: cell.row,
+                      Axis: "V",
+                    })
+                  }
+                />
+              );
+
+            case "square":
+              return (
+                <Score
+                  key={`square-${cell.row}-${cell.col}`}
+                  col={cell.col}
+                  row={cell.row}
+                  wonBy={scoreMatrix[cell.row][cell.col] as PlayersList | ""}
+                />
+              );
+          }
+        })}
       </div>
 
       {/* Reset Button */}

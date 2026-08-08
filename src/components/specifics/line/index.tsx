@@ -1,34 +1,33 @@
 // src/components/Line.tsx
-import { useState } from "react";
 import { twClassNames } from "@utils/utility";
 import { LineProps } from "./line.interface";
 
 export const Line = ({
   pickedBy,
-  rotation,
+  axis,
   onClick,
   isDrawn,
 }: LineProps & { isDrawn: boolean }) => {
-  const [selected, setSelected] = useState<boolean>(false);
-
   const handleClick = () => {
-    if (selected || isDrawn) return;
+    if (isDrawn) return;
     onClick(true);
-    setSelected(true);
   };
 
   return (
     <button
       onClick={handleClick}
-      className="w-24 h-10 border-0 flex items-center cursor-pointer opacity-70 hover:opacity-100 transition-all duration-100"
-      disabled={selected || isDrawn}
+      className="w-full h-full border-0 flex items-center justify-center cursor-pointer opacity-70 hover:opacity-100 transition-all duration-100"
+      disabled={isDrawn}
     >
       <span
         className={twClassNames(
-          "w-full border border-2 transition-all cursor-pointer",
-          rotation,
-          selected || isDrawn
-            ? `border-${pickedBy}`
+          "transition-all",
+          axis === "H" ? "w-full h-0 border-t-2" : "h-full w-0 border-l-2",
+          isDrawn
+            ? twClassNames(
+                `border-${pickedBy}`,
+                "animate-[line-draw_0.35s_ease-out]",
+              )
             : "border-neutral-70 border-dashed",
         )}
       />
