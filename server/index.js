@@ -133,7 +133,11 @@ const broadcastState = () => {
 };
 
 wss.on("connection", (socket) => {
-  const role = !seats.movahed ? "movahed" : !seats.saadat ? "saadat" : null;
+  // The host PC (the one running this server) connects first and is
+  // seated as saadat; the joining PC is movahed. The game's first turn
+  // still belongs to movahed regardless of connection order (see
+  // createInitialState above).
+  const role = !seats.saadat ? "saadat" : !seats.movahed ? "movahed" : null;
 
   if (!role) {
     socket.send(JSON.stringify({ type: "FULL" }));
