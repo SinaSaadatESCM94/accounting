@@ -159,27 +159,33 @@ const BoardGame = ({ setPlayer }: BoardGameProps) => {
         </h1>
         {connected ? (
           <div className="text-sm text-neutral-70 mb-2">
-            متصل به عنوان: <span className="font-bold">{myRole}</span>
+            Connected as:{" "}
+            <span className="font-bold">
+              {myRole === "movahed" ? "Movahed" : "Saadat"}
+            </span>
           </div>
         ) : isFull ? (
-          <div className="text-sm text-red-600 mb-2">بازی پر است</div>
+          <div className="text-sm text-red-600 mb-2">Game is full</div>
         ) : (
           <div className="text-sm text-neutral-70 mb-2">
-            حالت محلی (بدون اتصال به سرور)
+            Local mode (not connected to server)
           </div>
         )}
         {gameOver ? (
           <div className="text-2xl font-bold text-green-600">
-            بازی تمام شد!{" "}
+            Game over!{" "}
             {movahedScore > saadatScore
-              ? "برنده: موحد"
+              ? "Winner: Movahed"
               : saadatScore > movahedScore
-                ? "برنده: سعادت"
-                : "مساوی"}
+                ? "Winner: Saadat"
+                : "Draw"}
           </div>
         ) : (
           <div className="text-xl text-neutral-70">
-            نوبت: <span className="font-bold">{currentPlayer}</span>
+            Turn:{" "}
+            <span className="font-bold">
+              {currentPlayer === "movahed" ? "Movahed" : "Saadat"}
+            </span>
           </div>
         )}
       </div>
@@ -187,11 +193,11 @@ const BoardGame = ({ setPlayer }: BoardGameProps) => {
       {/* Scores */}
       <div className="absolute top-32 flex gap-8 z-20">
         <div className="text-center">
-          <div className="text-lg font-semibold text-movahed">موحد</div>
+          <div className="text-lg font-semibold text-movahed">Movahed</div>
           <div className="text-3xl font-bold text-movahed">{movahedScore}</div>
         </div>
         <div className="text-center">
-          <div className="text-lg font-semibold text-saadat">سعادت</div>
+          <div className="text-lg font-semibold text-saadat">Saadat</div>
           <div className="text-3xl font-bold text-saadat">{saadatScore}</div>
         </div>
       </div>
@@ -270,7 +276,7 @@ const BoardGame = ({ setPlayer }: BoardGameProps) => {
         onClick={resetGame}
         className="absolute bottom-8 px-6 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition z-20"
       >
-        بازی جدید
+        New Game
       </button>
     </div>
   );
