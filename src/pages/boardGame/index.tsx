@@ -16,7 +16,8 @@ import {
   VER_LINES_MATRIX,
   SCORE_MATRIX,
 } from "@utils/utility";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useEffect } from "react";
+import { useGameSocket } from "@hooks";
 
 interface BoardGameProps {
   player: PlayersList;
@@ -79,9 +80,27 @@ const BoardGame = ({ setPlayer }: BoardGameProps) => {
   const [scoreMatrix, setScoreMatrix] = useRecoilState(scoreMatrixAtom);
   const [gameOver, setGameOver] = useRecoilState(gameOverAtom);
 
+  // When a LAN game server (see server/index.js) is reachable, moves are
+  // sent to it and board state is driven by its broadcasts instead of
+  // being mutated locally - that's what keeps two PCs in sync. If no
+  // server is running, `connected` stays false and play falls back to
+  // local hot-seat mode exactly as before.
+  const { connected, myRole, isFull, sendSelectLine, sendReset } =
+    useGameSocket();
+
+  useEffect(() => {
+    if (myRole) setPlayer(myRole);
+  }, [myRole, setPlayer]);
+
   //#region actions
   const onLineSelect = (args: LineCharactersiticDto & { Axis: "H" | "V" }) => {
     if (gameOver) return;
+
+    if (connected) {
+      if (myRole !== currentPlayer) return; // not this PC's turn
+      sendSelectLine(args.Axis, args.row, args.col);
+      return;
+    }
 
     const result = onLineClick(
       { ...args, playerTurn: currentPlayer },
@@ -115,6 +134,11 @@ const BoardGame = ({ setPlayer }: BoardGameProps) => {
   };
 
   const resetGame = () => {
+    if (connected) {
+      sendReset();
+      return;
+    }
+
     setCurrentPlayer("movahed");
     setMovahedScore(0);
     setSaadatScore(0);
@@ -133,6 +157,17 @@ const BoardGame = ({ setPlayer }: BoardGameProps) => {
         <h1 className="text-3xl font-bold mb-4 text-neutral-70">
           Dots and Boxes
         </h1>
+        {connected ? (
+          <div className="text-sm text-neutral-70 mb-2">
+            متصل به عنوان: <span className="font-bold">{myRole}</span>
+          </div>
+        ) : isFull ? (
+          <div className="text-sm text-red-600 mb-2">بازی پر است</div>
+        ) : (
+          <div className="text-sm text-neutral-70 mb-2">
+            حالت محلی (بدون اتصال به سرور)
+          </div>
+        )}
         {gameOver ? (
           <div className="text-2xl font-bold text-green-600">
             بازی تمام شد!{" "}
