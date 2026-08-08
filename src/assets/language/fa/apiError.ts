@@ -1,5 +1,4 @@
 export const apiError = {
-  networkConnectionError: "Please check your internet connection.",
-  networkConnectionError_errMessage:
-    "Please check your internet connection. ***",
+  networkConnectionError: "دسترسی به اینترنت را بررسی کنید.",
+  networkConnectionError_errMessage: "دسترسی به اینترنت را بررسی کنید. ***",
 };

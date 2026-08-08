@@ -19,6 +19,7 @@ export default defineConfig({
       "@context": "/src/context/index",
       "@hooks": "/src/hooks/index",
       "@types": "/src/types",
+      "@shared": "/shared",
     },
   },
   build: {
